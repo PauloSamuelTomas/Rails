@@ -1,0 +1,46 @@
+<!-- app/views/produtos/index.html.erb -->
+<div class="produtos-container">
+  <h1 class="page-title">Olá, Seja Bem-Vindo à nossa Lista de Produtos</h1>
+  
+  <div class="actions-top">
+    <%= link_to "+ Novo Produto", new_produto_path, class: "btn-new" %>
+  </div>
+
+  <% if @produtos.any? %>
+    <div class="produtos-grid">
+      <% @produtos.each do |produto| %>
+        <% if produto.preco && produto.quantidade? %>
+          <div class="produto-card">
+            <div class="produto-info">
+              <h2 class="produto-nome"><%= produto.nome %></h2>
+              
+              <div class="produto-detalhes">
+                <div class="detalhe-item">
+                  <span class="detalhe-label">Preço:</span>
+                  <span class="detalhe-valor preco">
+                    <%= number_to_currency(produto.preco, unit: "KZ", separator: ",", delimiter: ".") %>
+                  </span>
+                </div>
+                
+                <div class="detalhe-item">
+                  <span class="detalhe-label">Quantidade:</span>
+                  <span class="detalhe-valor"><%= produto.quantidade %></span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="produto-actions">
+              <%= link_to "Ver", produto, class: "btn-view" %>
+              <%= link_to "Editar", edit_produto_path(produto), class: "btn-edit" %>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <p>Nenhum produto cadastrado ainda.</p>
+      <%= link_to "Cadastrar Primeiro Produto", new_produto_path, class: "btn-new" %>
+    </div>
+  <% end %>
+</div>

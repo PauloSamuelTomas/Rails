@@ -1,0 +1,17 @@
+<!-- app/views/produtos/show.html.erb -->
+<div class="show-container full-width">
+  <h1 class="page-title">Detalhes do Produto</h1>
+  
+  <div class="show-card full-width">
+    <div class="product-info-simple">
+      <p><strong>Nome:</strong> <%= @produto.nome %></p>
+      <p><strong>Preço:</strong> <%= number_to_currency(@produto.preco, unit: "KZ", separator: ",", delimiter: ".") %></p>
+      <p><strong>Quantidade:</strong> <%= @produto.quantidade %></p>
+      <p><strong>Criado em:</strong> <%= @produto.created_at.strftime("%d/%m/%Y às %H:%M") %></p>
+    </div>
+    
+    <div class="show-actions-bottom">
+      <%= link_to "← Voltar", produtos_path, class: "btn-back" %>
+    </div>
+  </div>
+</div>

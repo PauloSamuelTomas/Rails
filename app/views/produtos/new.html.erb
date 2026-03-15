@@ -1,0 +1,14 @@
+<!-- app/views/produtos/new.html.erb -->
+<!-- Versão FULL WIDTH - tela toda sem limites -->
+<div class="new-container full-width">
+  <h1 class="page-title">Criar Novo Produto</h1>
+  <p class="page-subtitle">Preencha o formulário abaixo para cadastrar um novo produto</p>
+  
+  <div class="new-card full-width">
+    <%= render 'produtoforma', produto: @produto %>
+    
+    <div class="new-actions-bottom">
+      <%= link_to "← Voltar para Lista", produtos_path, class: "btn-back" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<!-- app/views/produtos/_form.html.erb -->
+<div class="produto-form">
+  <%= form_with(model: @produto, local: true) do |form| %>
+
+    <%# Mensagem de erro geral %>
+    <% if @produto.errors.any? %>
+      <div class="error-explanation">
+        <h4><%= pluralize(@produto.errors.count, "erro") %> encontrado(s):</h4>
+        <ul>
+          <% @produto.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%# Campo Nome %>
+    <div class="field-group">
+      <%= form.label :nome, class: "field-label" %>
+      <%= form.text_field :nome, 
+          class: @produto.errors[:nome].any? ? "field-input-error" : "field-input",
+          placeholder: "Digite o nome do produto" %>
+      
+      <% if @produto.errors[:nome].any? %>
+        <div class="error-message">
+          <%= @produto.errors[:nome].first %>
+        </div>
+      <% else %>
+        <div class="field-hint">
+          Apenas letras são permitidas (espaços e acentos inclusos)
+        </div>
+      <% end %>
+    </div>
+
+    <%# Campo Preço %>
+    <div class="field-group">
+      <%= form.label :preco, class: "field-label" %>
+      <div class="price-wrapper">
+        <span class="price-symbol">KZ</span>
+        <%= form.number_field :preco, 
+            step: 0.01,
+            min: 0,
+            class: @produto.errors[:preco].any? ? "field-input-error" : "field-input",
+            placeholder: "0,00" %>
+      </div>
+      
+      <% if @produto.errors[:preco].any? %>
+        <div class="error-message">
+          <%= @produto.errors[:preco].first %>
+        </div>
+      <% else %>
+        <div class="field-hint">
+          Use ponto para centavos (ex: 10.50)
+        </div>
+      <% end %>
+    </div>
+
+    <%# Campo Quantidade %>
+    <div class="field-group">
+      <%= form.label :quantidade, class: "field-label" %>
+      <%= form.number_field :quantidade, 
+          step: 1,
+          min: 0,
+          class: @produto.errors[:quantidade].any? ? "field-input-error" : "field-input",
+          placeholder: "0" %>
+      
+      <% if @produto.errors[:quantidade].any? %>
+        <div class="error-message">
+          <%= @produto.errors[:quantidade].first %>
+        </div>
+      <% else %>
+        <div class="field-hint">
+          Apenas números inteiros
+        </div>
+      <% end %>
+    </div>
+
+    <%= form.submit "Salvar Produto", class: "submit-btn" %>
+  <% end %>
+</div>

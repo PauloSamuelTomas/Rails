@@ -1,0 +1,17 @@
+
+<div class="edit-container full-width">
+  <h1 class="page-title">Editar Produto</h1>
+  <p class="page-subtitle">Modifique os dados do produto abaixo</p>
+  
+  <div class="edit-card full-width">
+    <%= render 'produtoforma', produto: @produto %>
+    
+    <div class="edit-actions-bottom">
+      <%= link_to "← Voltar para Lista", produtos_path, class: "btn-back" %>
+      <%= button_to "Apagar Produto", @produto, 
+                    method: :delete, 
+                    form: { data: { turbo_confirm: "Tem certeza que deseja apagar este produto?" } },
+                    class: "btn-delete" %>
+    </div>
+  </div>
+</div>
